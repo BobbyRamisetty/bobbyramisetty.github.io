@@ -55,6 +55,16 @@
 }
 
 @layer base {
+  html {
+    scroll-padding-top: 4rem;
+  }
+
+  @media (prefers-reduced-motion: no-preference) {
+    html {
+      scroll-behavior: smooth;
+    }
+  }
+
   body {
     @apply bg-ground font-sans text-ink antialiased;
   }
@@ -62,5 +72,14 @@
   :focus-visible {
     outline: 2px solid var(--accent);
     outline-offset: 3px;
+  }
+
+  /* Focus rings must stay visible on accent-coloured panels. */
+  .bg-accent :focus-visible {
+    outline-color: var(--on-accent);
+  }
+
+  .bg-accent .bg-raised :focus-visible {
+    outline-color: var(--accent);
   }
 }
