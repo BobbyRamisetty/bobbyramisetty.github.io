@@ -1,5 +1,6 @@
 import { useState } from 'react'
-import { projects, skills } from '../content'
+import { skills } from '../content'
+import { projects } from '../projects'
 import { Reveal, Section } from './ui'
 
 export default function Skills({ onOpenProject }: { onOpenProject: (id: string) => void }) {
@@ -34,7 +35,7 @@ export default function Skills({ onOpenProject }: { onOpenProject: (id: string) 
           ))}
         </div>
         <div className="sticky top-[67px] min-w-0 z-10 order-first self-start bg-ground py-3 lg:top-28 lg:order-none">
-          <p className="text-muted">Pick a boxed skill to see where I used it.</p>
+          <p className="text-muted">Pick a boxed skill to see the projects built with it.</p>
           <div aria-live="polite" className="mt-2 border-l-2 lg:mt-5 border-accent pl-5">
             <p className="text-2xl font-bold">{selected}</p>
             <ul className="flex gap-6 overflow-x-auto lg:mt-2 lg:block">
