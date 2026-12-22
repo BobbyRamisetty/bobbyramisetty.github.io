@@ -79,7 +79,7 @@ export default function Impact() {
         <Reveal className="py-8 lg:col-span-7 lg:px-10">
           <p className={figure}><CountUp value={4} /> fields</p>
           <p className="mt-4 text-xl text-muted">
-            with production platforms: law enforcement, health, fisheries and cyber-crime
+            with production platforms: law enforcement, health, public leasing and cyber-crime
           </p>
         </Reveal>
       </div>
