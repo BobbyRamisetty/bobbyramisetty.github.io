@@ -16,7 +16,7 @@ function layout(width: number, height: number) {
   const wide = width >= 900
   // Wide: the graph sits right of the text. Narrow: it sits below the text.
   const box = wide
-    ? { x: width * 0.54, y: 90, w: width * 0.42, h: height - 150 }
+    ? { x: width * 0.54, y: 76, w: width * 0.42, h: height - 110 }
     : { x: 20, y: height - 330, w: width - 40, h: 310 }
   const centres = [
     [0.26, 0.24],

@@ -24,7 +24,7 @@ export function MoneyTrail() {
         viewBox="40 10 480 330"
         role="img"
         aria-label="Example graph of seven accounts. Money moves from A to B to C to D and back to A, and that cycle is highlighted."
-        className="mx-auto w-full max-w-md"
+        className="mx-auto w-full max-w-[17rem]"
       >
         <g className="stroke-node" strokeWidth="1.5" opacity="0.5">
           {transfers.map((pair) => {
@@ -75,41 +75,35 @@ export function VetoDemo() {
 
   return (
     <div>
-      <p className="text-muted">Click a model to change its vote.</p>
-      <div className="mt-4 space-y-2">
+      <div className="space-y-1.5">
         {models.map((model, i) => (
           <button
             key={model}
             onClick={() => setVotes(votes.map((vote, n) => (n === i ? !vote : vote)))}
-            className="flex min-h-12 w-full cursor-pointer items-center justify-between gap-3 rounded-lg border border-line bg-ground px-4 hover:border-accent"
+            className="flex min-h-11 w-full cursor-pointer items-center justify-between gap-3 rounded-lg border border-line bg-ground px-4 hover:border-accent"
           >
             <span className="font-mono text-sm">{model}</span>
             <span className={`font-semibold ${votes[i] ? 'text-node' : 'text-accent'}`}>{votes[i] ? 'Match' : 'Veto'}</span>
           </button>
         ))}
       </div>
-      <p role="status" className="mt-4 text-2xl font-bold">
+      <p role="status" className="mt-3 text-xl font-bold">
         {matched ? 'Match accepted' : 'Match rejected'}
       </p>
     </div>
   )
 }
 
-const columns = 61
-
 export function VillageDots() {
   return (
-    <svg viewBox={`0 0 ${columns * 10} 120`} role="img" aria-label="727 dots, one for each village" className="w-full fill-node">
+    <div role="img" aria-label="727 dots, one for each village" className="flex flex-wrap gap-[3px] sm:gap-1">
       {Array.from({ length: 727 }, (_, i) => (
-        <circle
+        <span
           key={i}
-          cx={(i % columns) * 10 + 5}
-          cy={Math.floor(i / columns) * 10 + 5}
-          r="3.2"
-          className="transition-[fill] duration-1000 hover:fill-accent hover:duration-0"
+          className="size-1 rounded-full bg-node transition-colors duration-1000 hover:bg-accent hover:duration-0 sm:size-1.5"
         />
       ))}
-    </svg>
+    </div>
   )
 }
 

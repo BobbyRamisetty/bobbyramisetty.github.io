@@ -23,11 +23,11 @@ export function Reveal({ children, className }: { children: ReactNode; className
 
 export function Section({ id, title, children }: { id: string; title: string; children: ReactNode }) {
   return (
-    <section id={id} aria-labelledby={`${id}-title`} className="mx-auto max-w-7xl px-5 py-20 sm:px-8 sm:py-32">
-      <h2 id={`${id}-title`} className="text-5xl leading-none font-extrabold tracking-[-0.04em] sm:text-7xl">
+    <section id={id} aria-labelledby={`${id}-title`} className="mx-auto max-w-7xl px-5 py-12 sm:px-8 sm:py-14">
+      <h2 id={`${id}-title`} className="text-4xl leading-none font-extrabold tracking-[-0.04em] sm:text-5xl">
         {title}
       </h2>
-      <div className="mt-8 sm:mt-12">{children}</div>
+      <div className="mt-6 sm:mt-8">{children}</div>
     </section>
   )
 }
