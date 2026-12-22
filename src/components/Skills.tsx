@@ -20,12 +20,12 @@ export default function Skills({ onOpenProject }: { onOpenProject: (id: string) 
                       <button
                         aria-pressed={selected === name}
                         onClick={() => setSelected(name)}
-                        className="min-h-11 cursor-pointer rounded-md border border-line bg-raised px-3 lg:min-h-9 lg:text-[0.95rem] hover:border-accent aria-pressed:border-accent aria-pressed:bg-accent aria-pressed:text-on-accent"
+                        className="min-h-11 cursor-pointer rounded-md border border-line bg-raised px-3 lg:min-h-9 hover:border-accent aria-pressed:border-accent aria-pressed:bg-accent aria-pressed:text-on-accent"
                       >
                         {name}
                       </button>
                     ) : (
-                      <span className="inline-flex min-h-11 items-center px-2 text-muted lg:min-h-9 lg:text-[0.95rem]">{name}</span>
+                      <span className="inline-flex min-h-11 items-center px-2 text-muted lg:min-h-9">{name}</span>
                     )}
                   </li>
                 ))}

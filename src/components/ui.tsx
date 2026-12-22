@@ -21,13 +21,14 @@ export function Reveal({ children, className }: { children: ReactNode; className
   )
 }
 
+// On laptops each section fills the screen below the 4rem nav, up to 50rem.
 export function Section({ id, title, children }: { id: string; title: string; children: ReactNode }) {
   return (
-    <section id={id} aria-labelledby={`${id}-title`} className="mx-auto max-w-7xl px-5 py-12 sm:px-8 sm:py-14">
+    <section id={id} aria-labelledby={`${id}-title`} className="mx-auto flex max-w-7xl flex-col justify-center px-5 py-12 sm:px-8 lg:min-h-[min(calc(100svh-4rem),50rem)] lg:py-[clamp(1.25rem,3.5svh,3.5rem)]">
       <h2 id={`${id}-title`} className="text-4xl leading-none font-extrabold tracking-[-0.04em] sm:text-5xl">
         {title}
       </h2>
-      <div className="mt-6 sm:mt-8">{children}</div>
+      <div className="mt-6">{children}</div>
     </section>
   )
 }

@@ -34,7 +34,7 @@ function CountUp({ value, decimals = 0, suffix = '' }: { value: number; decimals
 }
 
 const figure = 'text-5xl leading-none font-extrabold tracking-[-0.04em]'
-const panel = 'rounded-2xl border border-line bg-raised p-5 sm:p-6'
+const panel = 'rounded-2xl border border-line bg-raised p-5'
 
 export default function Impact() {
   return (
@@ -62,7 +62,7 @@ export default function Impact() {
         </Reveal>
         <Reveal className={`${panel} lg:col-span-4`}>
           <p className={figure}>Zero</p>
-          <p className="mt-2 mb-4">
+          <p className="mt-2 mb-3">
             false positives is the design goal, so any of the 3 models can veto a match. Click one to try it.
           </p>
           <VetoDemo />
@@ -70,19 +70,21 @@ export default function Impact() {
         <Reveal className="grid content-between gap-6 py-2 sm:grid-cols-2 md:col-span-2 lg:col-span-3 lg:grid-cols-1 lg:pl-4">
           <div>
             <p className={figure}>1+ year</p>
-            <p className="mt-2 text-muted">shipping production AI</p>
+            <p className="mt-2 text-lg text-muted">shipping production AI</p>
           </div>
           <div>
             <p className={figure}><CountUp value={4} /> fields</p>
-            <p className="mt-2 text-muted">
+            <p className="mt-2 text-lg text-muted">
               with production platforms: law enforcement, health, public leasing and cyber-crime
             </p>
           </div>
         </Reveal>
-        <Reveal className={`${panel} grid items-center gap-5 md:col-span-2 lg:col-span-12 lg:grid-cols-[17rem_1fr] lg:gap-8`}>
+        <Reveal className={`${panel} grid items-center gap-4 lg:py-3 md:col-span-2 lg:col-span-12 lg:grid-cols-[22rem_1fr] lg:gap-8`}>
           <div>
-            <p className={figure}><CountUp value={727} /></p>
-            <p className="mt-2">villages on a malnutrition heatmap, shipped. One dot each.</p>
+            <p className="flex items-center gap-4 text-lg leading-snug">
+              <span className={figure}><CountUp value={727} /></span>
+              <span>villages on a malnutrition heatmap, shipped. One dot each.</span>
+            </p>
           </div>
           <VillageDots />
         </Reveal>
