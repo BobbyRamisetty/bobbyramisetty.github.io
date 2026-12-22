@@ -8,7 +8,8 @@ import Impact from './components/Impact'
 import Nav from './components/Nav'
 import Skills from './components/Skills'
 import Work from './components/Work'
-import { profile, projects, sections } from './content'
+import { profile, sections } from './content'
+import { projects } from './projects'
 import { accents, useTheme, type ThemeChoice } from './theme'
 
 const accentLabels = { thread: 'Coral', signal: 'Blue', violet: 'Violet' }

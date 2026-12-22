@@ -75,7 +75,7 @@ export default function Impact() {
           <div>
             <p className={figure}><CountUp value={4} /> fields</p>
             <p className="mt-2 text-lg text-muted">
-              with production platforms: law enforcement, health, public leasing and cyber-crime
+              with production platforms: law enforcement, health, public resources and cyber-crime
             </p>
           </div>
         </Reveal>
