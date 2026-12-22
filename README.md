@@ -25,3 +25,10 @@ Then open http://localhost:5173/. `npm run build` type-checks and builds the sit
 - Colours and fonts: `src/index.css`
 
 Every push to `main` deploys to GitHub Pages. The repository must keep the name `bobbyramisetty.github.io` for the site to stay at this address.
+
+## How changes are made
+
+1. Open an issue for the bug or feature.
+2. Create a branch, such as `feature/contact-redesign`.
+3. Open a pull request that says `Closes #<issue>`. GitHub builds it automatically.
+4. Review and merge it. The site then updates itself.
