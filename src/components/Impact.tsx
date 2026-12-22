@@ -34,7 +34,7 @@ function CountUp({ value, decimals = 0, suffix = '' }: { value: number; decimals
 }
 
 const figure = 'text-5xl leading-none font-extrabold tracking-[-0.04em]'
-const panel = 'rounded-2xl border border-line bg-raised p-5 sm:p-6'
+const panel = 'rounded-2xl border border-line bg-raised p-5'
 
 export default function Impact() {
   return (
@@ -79,7 +79,7 @@ export default function Impact() {
             </p>
           </div>
         </Reveal>
-        <Reveal className={`${panel} grid items-center gap-4 lg:py-4 md:col-span-2 lg:col-span-12 lg:grid-cols-[22rem_1fr] lg:gap-8`}>
+        <Reveal className={`${panel} grid items-center gap-4 lg:py-3 md:col-span-2 lg:col-span-12 lg:grid-cols-[22rem_1fr] lg:gap-8`}>
           <div>
             <p className="flex items-center gap-4 text-lg leading-snug">
               <span className={figure}><CountUp value={727} /></span>
