@@ -1,0 +1,66 @@
+@import 'tailwindcss';
+
+/* Components use these names (bg-ground, text-ink, ...), never raw colours. */
+@theme inline {
+  --color-ground: var(--ground);
+  --color-raised: var(--raised);
+  --color-line: var(--line);
+  --color-ink: var(--ink);
+  --color-muted: var(--muted);
+  --color-accent: var(--accent);
+  --color-on-accent: var(--on-accent);
+  --color-node: var(--node);
+  --font-sans: 'Schibsted Grotesk Variable', 'Segoe UI', system-ui, sans-serif;
+  --font-mono: 'Martian Mono Variable', ui-monospace, Consolas, monospace;
+}
+
+/* Light: a paper map on a desk. */
+:root {
+  color-scheme: light;
+  --ground: #e9efee;
+  --raised: #ffffff;
+  --line: #c3d0cf;
+  --ink: #12282e;
+  --muted: #4c6368;
+  --on-accent: #ffffff;
+  --coral: #b8324a;
+  --blue: #1f6f86;
+  --violet: #5b46b0;
+  --accent: var(--coral);
+  --node: var(--blue);
+}
+
+/* Dark: the same map under a petrol-blue lamp. */
+:root[data-theme='dark'] {
+  color-scheme: dark;
+  --ground: #10242b;
+  --raised: #183540;
+  --line: #2c4d58;
+  --ink: #e6eeec;
+  --muted: #93aaae;
+  --on-accent: #10242b;
+  --coral: #ff7a6b;
+  --blue: #7cc4d4;
+  --violet: #b9a5f5;
+}
+
+/* Accent presets. Signal swaps the pair so accent and node stay distinct. */
+:root[data-accent='signal'] {
+  --accent: var(--blue);
+  --node: var(--coral);
+}
+
+:root[data-accent='violet'] {
+  --accent: var(--violet);
+}
+
+@layer base {
+  body {
+    @apply bg-ground font-sans text-ink antialiased;
+  }
+
+  :focus-visible {
+    outline: 2px solid var(--accent);
+    outline-offset: 3px;
+  }
+}

@@ -1,0 +1,35 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta
+      name="description"
+      content="Bobby Ramisetty, Python Full-Stack & GenAI Engineer. RAG chatbots, LangGraph agents and computer-vision systems, end to end."
+    />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <title>Bobby Ramisetty | Python Full-Stack & GenAI Engineer</title>
+    <script>
+      // Runs before first paint so the wrong theme never flashes.
+      // Keys and values must match src/theme.ts.
+      ;(function () {
+        var root = document.documentElement
+        var theme = null
+        var accent = null
+        try {
+          theme = localStorage.getItem('theme')
+          accent = localStorage.getItem('accent')
+        } catch (e) {}
+        if (theme !== 'light' && theme !== 'dark') {
+          theme = matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light'
+        }
+        root.dataset.theme = theme
+        root.dataset.accent = accent === 'signal' || accent === 'violet' ? accent : 'thread'
+      })()
+    </script>
+  </head>
+  <body>
+    <div id="root"></div>
+    <script type="module" src="/src/main.tsx"></script>
+  </body>
+</html>
