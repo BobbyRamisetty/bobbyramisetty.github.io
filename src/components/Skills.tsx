@@ -37,11 +37,11 @@ export default function Skills({ onOpenProject }: { onOpenProject: (id: string) 
           <p className="text-muted">Pick a boxed skill to see where I used it.</p>
           <div aria-live="polite" className="mt-2 border-l-2 lg:mt-5 border-accent pl-5">
             <p className="text-2xl font-bold">{selected}</p>
-            <ul className="mt-2">
+            <ul className="flex gap-6 overflow-x-auto lg:mt-2 lg:block">
               {projects
                 .filter((project) => usedIn.includes(project.id))
                 .map((project) => (
-                  <li key={project.id}>
+                  <li key={project.id} className="shrink-0">
                     <button
                       onClick={() => onOpenProject(project.id)}
                       className="min-h-11 cursor-pointer text-left underline decoration-accent decoration-2 underline-offset-4 hover:text-accent"

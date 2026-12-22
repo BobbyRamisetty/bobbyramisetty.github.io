@@ -24,7 +24,7 @@ export function MoneyTrail() {
         viewBox="40 10 480 330"
         role="img"
         aria-label="Example graph of seven accounts. Money moves from A to B to C to D and back to A, and that cycle is highlighted."
-        className="w-full"
+        className="mx-auto w-full max-w-md"
       >
         <g className="stroke-node" strokeWidth="1.5" opacity="0.5">
           {transfers.map((pair) => {
@@ -89,7 +89,7 @@ export function VetoDemo() {
         ))}
       </div>
       <p role="status" className="mt-4 text-2xl font-bold">
-        {matched ? 'All agree: match accepted' : 'Vetoed: match rejected'}
+        {matched ? 'Match accepted' : 'Match rejected'}
       </p>
     </div>
   )
@@ -115,7 +115,7 @@ export function VillageDots() {
 
 export function Pipeline({ steps }: { steps: string[] }) {
   return (
-    <ol aria-label="Pipeline" className="relative space-y-4 before:absolute before:inset-y-3 before:left-[7px] before:w-0.5 before:bg-accent">
+    <ol aria-label="Pipeline" className="relative space-y-2.5 before:absolute before:inset-y-3 before:left-[7px] before:w-0.5 before:bg-accent">
       {steps.map((step, i) => (
         <li key={step} className="relative flex items-center gap-4 font-mono text-sm">
           <span

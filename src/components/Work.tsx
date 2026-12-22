@@ -12,29 +12,29 @@ export default function Work({ openId, onOpen, onClose }: Props) {
       <div className="grid gap-5 lg:grid-cols-2">
         {projects.map((project, i) => (
           <Reveal key={project.id} className={i === 0 ? 'lg:col-span-2' : ''}>
-            <article className="flex h-full flex-col rounded-2xl border border-line bg-raised p-6 sm:p-10">
+            <article className="flex h-full flex-col rounded-2xl border border-line bg-raised p-6 sm:p-8">
               <div className={i === 0 ? 'grid items-center gap-10 lg:grid-cols-2' : ''}>
                 <div>
                   <h3
-                    className={`font-extrabold tracking-[-0.03em] text-balance ${i === 0 ? 'text-4xl leading-[1.02] sm:text-6xl' : 'text-3xl leading-tight sm:text-4xl'}`}
+                    className={`font-extrabold tracking-[-0.03em] text-balance ${i === 0 ? 'text-3xl leading-[1.05] sm:text-4xl lg:text-5xl' : 'text-2xl leading-tight sm:text-3xl'}`}
                   >
                     {project.title}
                   </h3>
-                  <p className="mt-4 max-w-xl text-lg text-muted">{project.context}</p>
+                  <p className="mt-3 max-w-xl text-muted">{project.context}</p>
                 </div>
                 {i === 0 && <MoneyTrail />}
               </div>
               {project.flow && (
-                <div className="mt-8">
+                <div className="mt-5">
                   <Pipeline steps={project.flow} />
                 </div>
               )}
-              <ul className={`mt-10 mb-8 grid gap-4 ${i === 0 ? 'md:grid-cols-3 md:gap-8' : ''}`}>
+              <ul className={`mt-6 mb-6 grid gap-3 ${i === 0 ? 'md:grid-cols-3 md:gap-8' : ''}`}>
                 {project.highlights.slice(0, 3).map((item) => (
-                  <li key={item} className="border-t border-line pt-4">{item}</li>
+                  <li key={item} className="border-t border-line pt-3">{item}</li>
                 ))}
               </ul>
-              <div className="mt-auto space-y-6">
+              <div className="mt-auto space-y-4">
                 <Tags tags={project.tags} />
                 {project.highlights.length > 3 && (
                   <button className={secondaryButton} onClick={() => onOpen(project.id)}>
