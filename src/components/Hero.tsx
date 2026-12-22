@@ -40,14 +40,14 @@ export default function Hero() {
   return (
     <section id="top" aria-label="Introduction" className="relative overflow-hidden border-b border-line">
       <HeroGraph active={reduced ? 3 : index} still={still} />
-      <div className="relative mx-auto flex max-w-7xl flex-col px-5 pt-24 pb-[330px] sm:px-8 min-[900px]:min-h-[min(calc(100svh-4rem),42rem)] min-[900px]:justify-center min-[900px]:pt-24 min-[900px]:pb-10">
+      <div className="relative mx-auto flex max-w-7xl flex-col px-5 pt-24 pb-[330px] sm:px-8 min-[900px]:min-h-[min(100svh,54rem)] min-[900px]:justify-center min-[900px]:pt-24 min-[900px]:pb-10">
         <div className="min-[900px]:max-w-[50%]">
           <p className="font-mono text-sm text-node">{profile.location}</p>
-          <h1 className="mt-4 text-[clamp(3rem,6vw,5.25rem)] leading-[0.92] font-extrabold tracking-[-0.045em]">{profile.name}</h1>
-          <p className="mt-4 text-xl font-semibold">{profile.title}</p>
-          <p className="mt-2 max-w-md text-muted">{profile.pitch}</p>
+          <h1 className="mt-4 text-[clamp(3rem,7.5vw,6.5rem)] leading-[0.92] font-extrabold tracking-[-0.045em]">{profile.name}</h1>
+          <p className="mt-5 text-xl font-semibold sm:text-2xl">{profile.title}</p>
+          <p className="mt-2 max-w-lg text-lg text-muted">{profile.pitch}</p>
 
-          <p className="mt-4 min-h-12 font-mono text-base">
+          <p className="mt-4 min-h-14 font-mono text-base sm:text-lg">
             <span className="sr-only">I build {phrases.join(', ')}.</span>
             <span aria-hidden="true">
               <span className="text-muted">I build </span>
