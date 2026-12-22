@@ -11,7 +11,7 @@ export function Reveal({ children, className }: { children: ReactNode; className
   return (
     <motion.div
       className={className}
-      initial={{ y: 28 }}
+      initial={{ y: 12 }}
       whileInView={{ y: 0 }}
       viewport={{ once: true, margin: '0px 0px -60px' }}
       transition={{ duration: 0.6, ease: [0.2, 0.7, 0.2, 1] }}
