@@ -33,11 +33,14 @@ export function useTheme() {
     () => accents.find((name) => name === read('accent')) ?? 'thread',
   )
 
+  const [dark, setDark] = useState(() => document.documentElement.dataset.theme === 'dark')
+
   useEffect(() => {
     const system = matchMedia(darkQuery)
     const apply = () => {
-      document.documentElement.dataset.theme =
-        choice === 'system' ? (system.matches ? 'dark' : 'light') : choice
+      const isDark = choice === 'system' ? system.matches : choice === 'dark'
+      document.documentElement.dataset.theme = isDark ? 'dark' : 'light'
+      setDark(isDark)
     }
     apply()
     save('theme', choice === 'system' ? null : choice)
@@ -50,5 +53,5 @@ export function useTheme() {
     save('accent', accent)
   }, [accent])
 
-  return { choice, setChoice, accent, setAccent }
+  return { dark, setChoice, accent, setAccent }
 }
