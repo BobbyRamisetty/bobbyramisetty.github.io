@@ -40,14 +40,14 @@ export default function Hero() {
   return (
     <section id="top" aria-label="Introduction" className="relative overflow-hidden border-b border-line">
       <HeroGraph active={reduced ? 3 : index} still={still} />
-      <div className="relative mx-auto flex min-h-svh max-w-7xl flex-col px-5 pt-32 pb-[360px] sm:px-8 min-[900px]:justify-center min-[900px]:py-28">
+      <div className="relative mx-auto flex max-w-7xl flex-col px-5 pt-24 pb-[330px] sm:px-8 min-[900px]:min-h-[min(calc(100svh-4rem),42rem)] min-[900px]:justify-center min-[900px]:pt-24 min-[900px]:pb-10">
         <div className="min-[900px]:max-w-[50%]">
           <p className="font-mono text-sm text-node">{profile.location}</p>
-          <h1 className="mt-4 text-[clamp(3.25rem,8vw,7rem)] leading-[0.92] font-extrabold tracking-[-0.045em]">{profile.name}</h1>
-          <p className="mt-5 text-xl font-semibold sm:text-2xl">{profile.title}</p>
-          <p className="mt-4 max-w-md text-lg text-muted">{profile.pitch}</p>
+          <h1 className="mt-4 text-[clamp(3rem,6vw,5.25rem)] leading-[0.92] font-extrabold tracking-[-0.045em]">{profile.name}</h1>
+          <p className="mt-4 text-xl font-semibold">{profile.title}</p>
+          <p className="mt-2 max-w-md text-muted">{profile.pitch}</p>
 
-          <p className="mt-7 min-h-14 font-mono text-base sm:text-lg">
+          <p className="mt-4 min-h-12 font-mono text-base">
             <span className="sr-only">I build {phrases.join(', ')}.</span>
             <span aria-hidden="true">
               <span className="text-muted">I build </span>
@@ -56,7 +56,7 @@ export default function Hero() {
             </span>
           </p>
 
-          <div className="mt-4 flex flex-wrap gap-3">
+          <div className="mt-3 flex flex-wrap gap-3">
             <a href="#work" className={primaryButton}>View work</a>
             <a href="#contact" className={secondaryButton}>Contact</a>
             {profile.resume ? (

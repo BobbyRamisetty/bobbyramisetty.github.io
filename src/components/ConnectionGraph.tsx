@@ -1,11 +1,11 @@
 import { motion, useReducedMotion } from 'framer-motion'
 
 const points = [
-  { x: 62, y: 315 },
-  { x: 160, y: 130 },
-  { x: 275, y: 270 },
-  { x: 375, y: 75 },
-  { x: 500, y: 205 },
+  { x: 62, y: 190 },
+  { x: 160, y: 85 },
+  { x: 275, y: 170 },
+  { x: 375, y: 50 },
+  { x: 500, y: 115 },
 ]
 
 type Props = { visitor: string; steps: { label: string; done: boolean }[] }
@@ -19,7 +19,7 @@ export default function ConnectionGraph({ visitor, steps }: Props) {
   const labels = [name.length > 12 ? `${name.slice(0, 11)}…` : name, ...steps.map((step) => step.label), 'Bobby']
 
   return (
-    <svg viewBox="0 20 560 370" aria-hidden="true" className="w-full">
+    <svg viewBox="0 0 560 255" aria-hidden="true" className="w-full max-w-md">
       {points.slice(1).map((to, i) => {
         const from = points[i]!
         const d = `M${from.x} ${from.y} L${to.x} ${to.y}`

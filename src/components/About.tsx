@@ -13,9 +13,9 @@ export default function About() {
               className="mb-6 size-32 rounded-lg object-cover"
             />
           )}
-          <p className="text-2xl leading-snug font-medium tracking-tight sm:text-4xl sm:leading-snug">{profile.summary}</p>
+          <p className="text-xl leading-normal font-medium tracking-tight sm:text-2xl sm:leading-normal lg:text-[1.75rem]">{profile.summary}</p>
         </div>
-        <dl className="space-y-6 border-l-2 border-accent pl-6">
+        <dl className="space-y-4 border-l-2 border-accent pl-6">
           {facts.map((fact) => (
             <div key={fact.label}>
               <dt className="font-mono text-sm text-node">{fact.label}</dt>

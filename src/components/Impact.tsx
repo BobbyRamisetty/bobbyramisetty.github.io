@@ -33,54 +33,58 @@ function CountUp({ value, decimals = 0, suffix = '' }: { value: number; decimals
   )
 }
 
-const figure = 'text-6xl leading-none font-extrabold tracking-[-0.04em] sm:text-8xl'
-const panel = 'rounded-2xl border border-line bg-raised p-6 sm:p-10'
+const figure = 'text-5xl leading-none font-extrabold tracking-[-0.04em]'
+const panel = 'rounded-2xl border border-line bg-raised p-5 sm:p-6'
 
 export default function Impact() {
   return (
     <Section id="impact" title="Impact">
-      <div className="grid gap-5 lg:grid-cols-12">
-        <Reveal className="flex flex-col justify-between rounded-2xl bg-accent p-6 text-on-accent sm:p-10 lg:col-span-7">
+      <div className="grid gap-4 md:grid-cols-2 lg:grid-cols-12">
+        <Reveal className="flex flex-col justify-between rounded-2xl bg-accent p-5 text-on-accent sm:p-6 lg:col-span-5">
           <div>
-            <p className="text-[clamp(6.5rem,17vw,14rem)] leading-[0.8] font-extrabold tracking-[-0.06em]">
+            <p className="text-8xl leading-[0.85] font-extrabold tracking-[-0.06em] lg:text-9xl lg:leading-[0.85]">
               <CountUp value={4.4} decimals={1} suffix="×" />
             </p>
-            <p className="mt-8 max-w-md text-2xl font-semibold tracking-tight">
+            <p className="mt-4 max-w-sm text-xl font-semibold tracking-tight">
               faster face detection with fixed-shape ONNX inputs
             </p>
           </div>
-          <div className="mt-12 space-y-4 font-mono text-sm" aria-hidden="true">
+          <div className="mt-6 space-y-2.5 font-mono text-xs" aria-hidden="true">
             <div>
-              <p className="mb-1.5">Latency before</p>
-              <div className="h-6 rounded bg-on-accent" />
+              <p className="mb-1">Latency before</p>
+              <div className="h-4 rounded-sm bg-on-accent" />
             </div>
             <div>
-              <p className="mb-1.5">Latency after</p>
-              <div className="h-6 rounded bg-on-accent" style={{ width: `${100 / 4.4}%` }} />
+              <p className="mb-1">Latency after</p>
+              <div className="h-4 rounded-sm bg-on-accent" style={{ width: `${100 / 4.4}%` }} />
             </div>
           </div>
         </Reveal>
-        <Reveal className={`${panel} lg:col-span-5`}>
+        <Reveal className={`${panel} lg:col-span-4`}>
           <p className={figure}>Zero</p>
-          <p className="mt-4 mb-8 text-xl">false positives is the design goal, so any of the 3 models can veto a match.</p>
+          <p className="mt-2 mb-4">
+            false positives is the design goal, so any of the 3 models can veto a match. Click one to try it.
+          </p>
           <VetoDemo />
         </Reveal>
-        <Reveal className={`${panel} grid items-center gap-8 lg:col-span-12 lg:grid-cols-[18rem_1fr] lg:gap-12`}>
+        <Reveal className="grid content-between gap-6 py-2 sm:grid-cols-2 md:col-span-2 lg:col-span-3 lg:grid-cols-1 lg:pl-4">
+          <div>
+            <p className={figure}>1+ year</p>
+            <p className="mt-2 text-muted">shipping production AI</p>
+          </div>
+          <div>
+            <p className={figure}><CountUp value={4} /> fields</p>
+            <p className="mt-2 text-muted">
+              with production platforms: law enforcement, health, public leasing and cyber-crime
+            </p>
+          </div>
+        </Reveal>
+        <Reveal className={`${panel} grid items-center gap-5 md:col-span-2 lg:col-span-12 lg:grid-cols-[17rem_1fr] lg:gap-8`}>
           <div>
             <p className={figure}><CountUp value={727} /></p>
-            <p className="mt-4 text-xl">villages on a malnutrition heatmap, shipped. One dot each.</p>
+            <p className="mt-2">villages on a malnutrition heatmap, shipped. One dot each.</p>
           </div>
           <VillageDots />
-        </Reveal>
-        <Reveal className="py-8 lg:col-span-5 lg:px-10">
-          <p className={figure}>1+ year</p>
-          <p className="mt-4 text-xl text-muted">shipping production AI</p>
-        </Reveal>
-        <Reveal className="py-8 lg:col-span-7 lg:px-10">
-          <p className={figure}><CountUp value={4} /> fields</p>
-          <p className="mt-4 text-xl text-muted">
-            with production platforms: law enforcement, health, public leasing and cyber-crime
-          </p>
         </Reveal>
       </div>
     </Section>

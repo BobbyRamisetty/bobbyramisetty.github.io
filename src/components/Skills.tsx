@@ -8,24 +8,24 @@ export default function Skills({ onOpenProject }: { onOpenProject: (id: string) 
 
   return (
     <Section id="skills" title="Skills">
-      <Reveal className="grid gap-10 lg:grid-cols-[1fr_18rem] lg:gap-14">
-        <div className="divide-y divide-line border-y border-line">
+      <Reveal className="grid gap-6 lg:grid-cols-[1fr_14rem] lg:gap-12">
+        <div className="grid min-w-0 gap-x-10 gap-y-6 md:grid-cols-2">
           {skills.map(({ group, items }) => (
-            <div key={group} className="grid gap-3 py-5 sm:grid-cols-[11rem_1fr]">
-              <h3 className="pt-2 font-semibold">{group}</h3>
-              <ul className="flex flex-wrap gap-2">
+            <div key={group} className="border-t border-line pt-3">
+              <h3 className="mb-2.5 font-semibold">{group}</h3>
+              <ul className="flex flex-wrap gap-1.5">
                 {items.map(({ name, usedIn }) => (
                   <li key={name}>
                     {usedIn ? (
                       <button
                         aria-pressed={selected === name}
                         onClick={() => setSelected(name)}
-                        className="min-h-11 cursor-pointer rounded-md border border-line bg-raised px-3.5 hover:border-accent aria-pressed:border-accent aria-pressed:bg-accent aria-pressed:text-on-accent"
+                        className="min-h-11 cursor-pointer rounded-md border border-line bg-raised px-3 lg:min-h-9 lg:text-[0.95rem] hover:border-accent aria-pressed:border-accent aria-pressed:bg-accent aria-pressed:text-on-accent"
                       >
                         {name}
                       </button>
                     ) : (
-                      <span className="inline-flex min-h-11 items-center px-2 text-muted">{name}</span>
+                      <span className="inline-flex min-h-11 items-center px-2 text-muted lg:min-h-9 lg:text-[0.95rem]">{name}</span>
                     )}
                   </li>
                 ))}
@@ -33,7 +33,7 @@ export default function Skills({ onOpenProject }: { onOpenProject: (id: string) 
             </div>
           ))}
         </div>
-        <div className="sticky top-[67px] z-10 order-first self-start bg-ground py-3 lg:top-28 lg:order-none">
+        <div className="sticky top-[67px] min-w-0 z-10 order-first self-start bg-ground py-3 lg:top-28 lg:order-none">
           <p className="text-muted">Pick a boxed skill to see where I used it.</p>
           <div aria-live="polite" className="mt-2 border-l-2 lg:mt-5 border-accent pl-5">
             <p className="text-2xl font-bold">{selected}</p>
