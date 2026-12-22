@@ -12,7 +12,7 @@ export default function Contact() {
   const links = [
     { label: 'Email', text: profile.email, href: `mailto:${profile.email}` },
     { label: 'LinkedIn', text: 'ramisetty-bobby', href: profile.linkedin },
-    { label: 'GitHub', text: 'bobby820004', href: profile.github },
+    { label: 'GitHub', text: 'BobbyRamisetty', href: profile.github },
     ...(profile.phone ? [{ label: 'Phone', text: profile.phone, href: `tel:${profile.phone.replace(/\s/g, '')}` }] : []),
   ]
 

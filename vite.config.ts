@@ -2,8 +2,8 @@ import tailwindcss from '@tailwindcss/vite'
 import react from '@vitejs/plugin-react'
 import { defineConfig } from 'vite'
 
-// GitHub Pages serves this project from /<repo-name>/.
+// A <username>.github.io repository is served from the root of the domain.
 export default defineConfig({
-  base: '/portfolio/',
+  base: '/',
   plugins: [react(), tailwindcss()],
 })

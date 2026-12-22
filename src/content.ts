@@ -7,7 +7,7 @@ export const profile = {
   summary:
     'Python Full-Stack & GenAI Engineer with 1+ year delivering production AI for law enforcement and government. Builds RAG chatbots, LangGraph agents and computer-vision systems end to end, from backend to React UI. Takes full ownership, learns fast, and cares about software that works reliably in the real world.',
   email: 'bobby820004@gmail.com',
-  github: 'https://github.com/bobby820004',
+  github: 'https://github.com/BobbyRamisetty',
   linkedin: 'https://www.linkedin.com/in/ramisetty-bobby',
   resume: '', // TODO: add the PDF to public/ and put its file name here, e.g. 'resume.pdf'
   photo: '', // TODO: add an image to public/ and put its file name here, e.g. 'photo.jpg'

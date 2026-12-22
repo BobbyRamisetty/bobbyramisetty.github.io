@@ -2,7 +2,7 @@
 
 The portfolio of Bobby Ramisetty, a Python Full-Stack & GenAI Engineer who builds RAG chatbots, LangGraph agents and computer-vision systems.
 
-**Live site:** https://bobby820004.github.io/portfolio/
+**Live site:** https://bobbyramisetty.github.io/
 
 ![The hero section in the dark theme, with a graph of LangGraph tools highlighted](docs/screenshot.png)
 
@@ -17,11 +17,11 @@ npm install
 npm run dev
 ```
 
-Then open http://localhost:5173/portfolio/. `npm run build` type-checks and builds the site into `dist/`.
+Then open http://localhost:5173/. `npm run build` type-checks and builds the site into `dist/`.
 
 ## Edit it
 
 - Text, links, skills and projects: `src/content.ts` (search for `TODO` to find what is still missing)
 - Colours and fonts: `src/index.css`
 
-Every push to `main` deploys to GitHub Pages. If you rename the repository, change `base` in `vite.config.ts` to match.
+Every push to `main` deploys to GitHub Pages. The repository must keep the name `bobbyramisetty.github.io` for the site to stay at this address.
