@@ -1,7 +1,25 @@
-import { useEffect, useRef } from 'react'
+import { useReducedMotion } from 'framer-motion'
+import { lazy, Suspense, useEffect, useRef, useState } from 'react'
 import { projects, type Project } from '../projects'
 import { Dialog, primaryButton, secondaryButton, Tags } from './ui'
-import { Pipeline } from './Visuals'
+import { canUse3D, SceneBoundary } from '../three/support'
+import { MoneyTrail, Pipeline } from './Visuals'
+
+const ProjectScene = lazy(() => import('../three/ProjectScene'))
+
+function Scene({ id }: { id: 'investigation' | 'arrivo' }) {
+  const reduced = useReducedMotion()
+  const [lost, setLost] = useState(false)
+  const flat = id === 'investigation' ? <MoneyTrail /> : null
+  if (reduced || lost || !canUse3D()) return flat
+  return (
+    <SceneBoundary fallback={flat}>
+      <Suspense fallback={<div className="h-64 rounded-xl border border-line bg-ground sm:h-80" />}>
+        <ProjectScene id={id} onLost={() => setLost(true)} />
+      </Suspense>
+    </SceneBoundary>
+  )
+}
 
 type Props = { project: Project; onOpen: (id: string) => void; onClose: () => void }
 
@@ -40,6 +58,12 @@ export default function CaseStudy({ project, onOpen, onClose }: Props) {
               </div>
             ))}
           </dl>
+        )}
+
+        {(project.id === 'investigation' || project.id === 'arrivo') && (
+          <div className="mt-6">
+            <Scene key={project.id} id={project.id} />
+          </div>
         )}
 
         <div className="mt-8 grid gap-8 md:grid-cols-2 md:gap-14">

@@ -1,8 +1,55 @@
 import { useReducedMotion } from 'framer-motion'
-import { useEffect, useState } from 'react'
+import { lazy, Suspense, useEffect, useState } from 'react'
 import { profile, taglines } from '../content'
+import { canUse3D, SceneBoundary } from '../three/support'
 import HeroGraph from './HeroGraph'
 import { primaryButton, secondaryButton } from './ui'
+
+const HeroScene = lazy(() => import('../three/HeroScene'))
+
+// Starts out as the 2D graph, then fades to 3D once the page is idle and the scene has drawn.
+function HeroBackground({ active, still, reduced }: { active: number; still: boolean; reduced: boolean }) {
+  const [load, setLoad] = useState(false)
+  const [ready, setReady] = useState(false)
+
+  useEffect(() => {
+    if (reduced || !canUse3D()) return
+    let timer = 0
+    const start = () => (timer = window.setTimeout(() => setLoad(true), 400))
+    if (document.readyState === 'complete') start()
+    else addEventListener('load', start, { once: true })
+    return () => {
+      clearTimeout(timer)
+      removeEventListener('load', start)
+    }
+  }, [reduced])
+
+  const show3D = load && !reduced
+  return (
+    <>
+      <div className={`absolute inset-0 transition-opacity duration-700 ${show3D && ready ? 'opacity-0' : ''}`}>
+        <HeroGraph active={active} still={still || (show3D && ready)} />
+      </div>
+      {show3D && (
+        <SceneBoundary fallback={null}>
+          <Suspense fallback={null}>
+            <div className={`absolute inset-0 transition-opacity duration-700 ${ready ? '' : 'opacity-0'}`}>
+              <HeroScene
+                active={active}
+                still={still}
+                onReady={() => setReady(true)}
+                onLost={() => {
+                  setReady(false)
+                  setLoad(false)
+                }}
+              />
+            </div>
+          </Suspense>
+        </SceneBoundary>
+      )}
+    </>
+  )
+}
 
 const phrases = taglines.map((item) => item.phrase)
 
@@ -39,7 +86,7 @@ export default function Hero() {
 
   return (
     <section id="top" aria-label="Introduction" className="relative overflow-hidden border-b border-line">
-      <HeroGraph active={reduced ? 3 : index} still={still} />
+      <HeroBackground active={reduced ? 3 : index} still={still} reduced={reduced} />
       <div className="relative mx-auto flex max-w-7xl flex-col px-5 pt-24 pb-[330px] sm:px-8 min-[900px]:min-h-[min(100svh,54rem)] min-[900px]:justify-center min-[900px]:pt-24 min-[900px]:pb-10">
         <div className="min-[900px]:max-w-[50%]">
           <p className="font-mono text-sm text-node">{profile.location}</p>
