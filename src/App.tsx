@@ -1,4 +1,4 @@
-import { MotionConfig } from 'framer-motion'
+import { AnimatePresence, MotionConfig } from 'framer-motion'
 import { useEffect, useState } from 'react'
 import About from './components/About'
 import CommandPalette, { type Command } from './components/CommandPalette'
@@ -79,7 +79,7 @@ export default function App() {
                 key={name}
                 aria-pressed={accent === name}
                 onClick={() => setAccent(name)}
-                className="min-h-11 cursor-pointer rounded-md border border-line px-3 text-sm hover:border-accent aria-pressed:border-accent aria-pressed:bg-accent aria-pressed:text-on-accent"
+                className="min-h-11 cursor-pointer rounded-lg border border-line px-3 text-sm transition-colors duration-200 hover:border-accent aria-pressed:border-accent aria-pressed:bg-accent aria-pressed:text-on-accent"
               >
                 {accentLabels[name]}
               </button>
@@ -87,7 +87,9 @@ export default function App() {
           </div>
         </div>
       </footer>
-      {paletteOpen && <CommandPalette commands={commands} onClose={() => setPaletteOpen(false)} />}
+      <AnimatePresence>
+        {paletteOpen && <CommandPalette commands={commands} onClose={() => setPaletteOpen(false)} />}
+      </AnimatePresence>
     </MotionConfig>
   )
 }

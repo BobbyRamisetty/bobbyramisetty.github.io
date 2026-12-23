@@ -1,10 +1,10 @@
 import { useState } from 'react'
 import { profile } from '../content'
 import ConnectionGraph from './ConnectionGraph'
-import { primaryButton, Reveal, secondaryButton, Section } from './ui'
+import { primaryButton, secondaryButton, Section } from './ui'
 
 const topics = ['Job opportunity', 'Project', 'Just saying hello']
-const field = 'mt-1.5 w-full rounded-lg border border-muted bg-ground px-4 py-2 text-base font-normal'
+const field = 'mt-1.5 w-full rounded-lg border border-muted bg-ground px-4 py-2.5 text-base font-normal transition-colors duration-200 hover:border-ink focus:border-accent'
 
 async function copyText(text: string) {
   try {
@@ -46,49 +46,48 @@ export default function Contact() {
   }
 
   return (
-    <div className="overflow-hidden bg-accent text-on-accent">
-      <Section id="contact" title="Let's connect">
-        <Reveal className="grid gap-8 lg:grid-cols-2 lg:gap-14">
-          <div className="flex min-w-0 flex-col justify-between gap-5">
-            <div>
-              <a
-                href={`mailto:${profile.email}`}
-                className="block text-[clamp(1.45rem,7vw,2.9rem)] leading-tight font-extrabold tracking-[-0.045em] whitespace-nowrap underline decoration-2 underline-offset-[0.14em] hover:decoration-4"
+    <Section id="contact" title="Let's connect">
+      <div className="grid gap-10 lg:grid-cols-2 lg:gap-16">
+        <div className="flex min-w-0 flex-col justify-between gap-4">
+          <div>
+            <a
+              href={`mailto:${profile.email}`}
+              className="block text-[clamp(1.45rem,7vw,2.75rem)] leading-tight font-extrabold tracking-[-0.045em] whitespace-nowrap underline decoration-accent decoration-2 underline-offset-[0.16em] transition-colors duration-200 hover:text-accent"
+            >
+              {profile.email}
+            </a>
+            <div className="mt-4 flex flex-wrap items-center gap-4">
+              <button
+                onClick={async () =>
+                  setEmailStatus((await copyText(profile.email)) ? 'Email address copied.' : 'Copying was blocked. Select the address instead.')
+                }
+                className={secondaryButton}
               >
-                {profile.email}
-              </a>
-              <div className="mt-3 flex flex-wrap items-center gap-4">
-                <button
-                  onClick={async () =>
-                    setEmailStatus((await copyText(profile.email)) ? 'Email address copied.' : 'Copying was blocked. Select the address instead.')
-                  }
-                  className="min-h-11 cursor-pointer rounded-md border-2 border-on-accent px-5 font-semibold hover:bg-on-accent hover:text-accent"
-                >
-                  Copy email address
-                </button>
-                <p role="status">{emailStatus}</p>
-              </div>
+                Copy email address
+              </button>
+              <p role="status" className="text-muted">{emailStatus}</p>
             </div>
-            <div>
-              <ConnectionGraph visitor={name} steps={steps} />
-              <p className="mt-2 font-semibold">
-                {left.length ? `Still to add: ${left.join(', ')}.` : 'Connected. Your message is ready to send.'}
-              </p>
-            </div>
-            <ul className="flex flex-wrap gap-x-10 border-t-2 border-on-accent pt-2">
-              {links.map((link) => (
-                <li key={link.label}>
-                  <a href={link.href} className="group inline-flex min-h-11 items-center gap-3">
-                    <span className="text-xl font-extrabold tracking-tight group-hover:underline">{link.label}</span>
-                    <span className="font-mono text-xs">{link.text}</span>
-                  </a>
-                </li>
-              ))}
-            </ul>
           </div>
+          <div>
+            <ConnectionGraph visitor={name} steps={steps} />
+            <p className="mt-2 text-muted">
+              {left.length ? `Still to add: ${left.join(', ')}.` : 'Connected. Your message is ready to send.'}
+            </p>
+          </div>
+          <ul className="flex flex-wrap gap-3">
+            {links.map((link) => (
+              <li key={link.label}>
+                <a href={link.href} className={secondaryButton}>
+                  {link.label}
+                  <span className="ml-2 font-normal text-muted">{link.text}</span>
+                </a>
+              </li>
+            ))}
+          </ul>
+        </div>
 
           <form
-            className="rounded-2xl bg-raised p-5 text-ink sm:p-7"
+            className="rounded-2xl border border-line bg-raised p-5 sm:p-6"
             onSubmit={(event) => {
               event.preventDefault()
               const subject = encodeURIComponent(`${topic}: message from ${name}`)
@@ -107,7 +106,7 @@ export default function Contact() {
                 {topics.map((item) => (
                   <label
                     key={item}
-                    className="relative flex min-h-11 cursor-pointer items-center rounded-md border border-muted bg-ground px-4 outline-offset-3 outline-accent hover:border-accent has-checked:border-accent has-checked:bg-accent has-checked:text-on-accent has-focus-visible:outline-2"
+                    className="relative flex min-h-11 cursor-pointer items-center rounded-lg border border-muted bg-ground px-4 transition-colors duration-200 outline-offset-3 outline-accent hover:border-accent has-checked:border-accent has-checked:bg-accent has-checked:text-on-accent has-focus-visible:outline-2"
                   >
                     <input
                       required
@@ -124,7 +123,7 @@ export default function Contact() {
             </fieldset>
             <label className="mt-4 block font-semibold">
               Message
-              <textarea required rows={4} value={message} onChange={(e) => setMessage(e.target.value)} className={field} />
+              <textarea required rows={3} value={message} onChange={(e) => setMessage(e.target.value)} className={field} />
             </label>
             <div className="mt-4 flex flex-wrap gap-3">
               <button className={primaryButton}>Open in mail app</button>
@@ -132,8 +131,7 @@ export default function Contact() {
             </div>
             <p role="status" className="mt-3 min-h-6 text-muted">{status}</p>
           </form>
-        </Reveal>
-      </Section>
-    </div>
+      </div>
+    </Section>
   )
 }
