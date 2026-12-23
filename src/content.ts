@@ -40,14 +40,6 @@ export const timeline = [
   { when: 'Now', what: 'Building Social Media, Dark Web and OSINT intelligence modules' },
 ]
 
-// What "end to end" covers, in the order data moves through a system.
-export const layers = [
-  { name: 'Data pipelines', detail: 'Parsing, OCR, queues' },
-  { name: 'Backend', detail: 'FastAPI, Flask, SQL' },
-  { name: 'AI', detail: 'RAG, agents, vision' },
-  { name: 'React UI', detail: 'Dashboards, maps, chat' },
-]
-
 // usedIn lists the projects built with each skill.
 export const skills: { group: string; items: { name: string; usedIn?: ProjectId[] }[] }[] = [
   {

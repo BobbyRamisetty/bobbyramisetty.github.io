@@ -14,7 +14,7 @@ const transfers = ['A-E', 'E-D', 'C-F', 'G-C', 'B-G', 'D-F']
 const cycle = 'M90 150 L235 55 L385 130 L300 270 Z'
 
 // An example of fund-flow cycle detection, not real case data.
-export function MoneyTrail() {
+export function MoneyTrail({ caption = true }: { caption?: boolean }) {
   const reduced = useReducedMotion()
   const at = (id: string) => accounts.find((account) => account.id === id)!
 
@@ -62,7 +62,9 @@ export function MoneyTrail() {
           )
         })}
       </svg>
-      <figcaption className="mt-2 text-sm text-muted">Example: money leaves account A and returns through B, C and D.</figcaption>
+      {caption && (
+        <figcaption className="mt-2 text-sm text-muted">Example: money leaves account A and returns through B, C and D.</figcaption>
+      )}
     </figure>
   )
 }
@@ -75,20 +77,21 @@ export function VetoDemo() {
 
   return (
     <div>
-      <div className="space-y-1.5">
+      <div className="grid gap-2 sm:grid-cols-3">
         {models.map((model, i) => (
           <button
             key={model}
             onClick={() => setVotes(votes.map((vote, n) => (n === i ? !vote : vote)))}
-            className="flex min-h-11 w-full cursor-pointer items-center justify-between gap-3 rounded-lg border border-line bg-ground px-4 hover:border-accent"
+            className={`flex min-h-11 cursor-pointer items-center justify-between gap-2 rounded-lg border px-3.5 py-2 text-left transition duration-200 active:scale-[0.98] sm:block ${votes[i] ? 'border-line bg-ground hover:border-node' : 'border-accent bg-accent/10'}`}
           >
-            <span className="font-mono text-sm">{model}</span>
-            <span className={`font-semibold ${votes[i] ? 'text-node' : 'text-accent'}`}>{votes[i] ? 'Match' : 'Veto'}</span>
+            <span className="block text-sm text-muted">{model}</span>
+            <span className={`block font-semibold ${votes[i] ? '' : 'text-accent'}`}>{votes[i] ? 'Match' : 'Veto'}</span>
           </button>
         ))}
       </div>
-      <p role="status" className="mt-3 text-xl font-bold">
-        {matched ? 'Match accepted' : 'Match rejected'}
+      <p className="mt-2.5 flex flex-wrap gap-x-2">
+        <span role="status" className="font-semibold">{matched ? 'Match accepted' : 'Match rejected'}</span>
+        <span className="text-muted">Click a model to change its vote.</span>
       </p>
     </div>
   )
@@ -111,7 +114,7 @@ export function Pipeline({ steps }: { steps: string[] }) {
   return (
     <ol aria-label="Pipeline" className="relative space-y-2.5 before:absolute before:inset-y-3 before:left-[7px] before:w-0.5 before:bg-accent">
       {steps.map((step, i) => (
-        <li key={step} className="relative flex items-center gap-4 font-mono text-sm">
+        <li key={step} className="relative flex items-center gap-4">
           <span
             aria-hidden="true"
             className={`size-4 rounded-full border-2 border-accent ${i === steps.length - 1 ? 'bg-accent' : 'bg-raised'}`}

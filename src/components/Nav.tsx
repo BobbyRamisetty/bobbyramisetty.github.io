@@ -22,7 +22,7 @@ function useActiveSection() {
   return active
 }
 
-const control = 'min-h-11 cursor-pointer rounded-md border border-line bg-raised px-3 text-sm hover:border-accent'
+const control = 'min-h-11 cursor-pointer rounded-lg border border-line bg-raised px-3 text-sm transition-colors duration-200 hover:border-accent'
 
 type Props = { dark: boolean; onToggleTheme: () => void; onOpenPalette: () => void }
 
@@ -42,9 +42,16 @@ export default function Nav({ dark, onToggleTheme, onOpenPalette }: Props) {
                 <a
                   href={`#${id}`}
                   aria-current={active === id ? 'location' : undefined}
-                  className="block border-b-2 border-transparent px-3 py-2 text-muted hover:text-ink aria-[current]:border-accent aria-[current]:text-ink"
+                  className="relative block px-3 py-2.5 text-muted transition-colors duration-200 hover:text-ink aria-[current]:text-ink"
                 >
                   {label}
+                  {active === id && (
+                    <motion.span
+                      layoutId="nav-underline"
+                      className="absolute inset-x-3 bottom-1 h-0.5 rounded-full bg-accent"
+                      transition={{ type: 'spring', stiffness: 420, damping: 38 }}
+                    />
+                  )}
                 </a>
               </li>
             ))}

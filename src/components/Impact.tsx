@@ -1,6 +1,6 @@
-import { animate, useInView, useReducedMotion } from 'framer-motion'
+import { animate, motion, useInView, useReducedMotion } from 'framer-motion'
 import { useEffect, useRef } from 'react'
-import { Reveal, Section } from './ui'
+import { Section } from './ui'
 import { VetoDemo, VillageDots } from './Visuals'
 
 // Renders the real value first; the count only replays it once in view.
@@ -33,61 +33,68 @@ function CountUp({ value, decimals = 0, suffix = '' }: { value: number; decimals
   )
 }
 
-const figure = 'text-5xl leading-none font-extrabold tracking-[-0.04em]'
-const panel = 'rounded-2xl border border-line bg-raised p-5'
+const row = 'grid items-center gap-x-10 gap-y-4 py-6 md:grid-cols-[13rem_1fr] lg:grid-cols-[15rem_1fr_minmax(0,35rem)] lg:py-[clamp(0.9rem,2.4svh,1.75rem)]'
+const figure = 'text-6xl leading-none font-extrabold tracking-[-0.05em] lg:text-7xl lg:leading-none'
+const evidence = 'md:col-span-2 lg:col-span-1'
 
+function Latency() {
+  const reduced = useReducedMotion()
+  const bars = [
+    { label: 'Before', ms: 237, colour: 'bg-node' },
+    { label: 'After', ms: 54, colour: 'bg-accent' },
+  ]
+  return (
+    <dl className="space-y-3">
+      {bars.map(({ label, ms, colour }) => (
+        <div key={label} className="grid grid-cols-[3.5rem_1fr_4rem] items-center gap-3">
+          <dt className="text-muted">{label}</dt>
+          <dd aria-hidden="true" className="h-5">
+            <motion.div
+              className={`h-full origin-left rounded-sm ${colour}`}
+              style={{ width: `${(ms / 237) * 100}%` }}
+              initial={reduced ? false : { scaleX: 0 }}
+              whileInView={{ scaleX: 1 }}
+              viewport={{ once: true, amount: 0.8 }}
+              transition={{ duration: 0.9, ease: [0.2, 0.7, 0.2, 1] }}
+            />
+          </dd>
+          <dd className="font-semibold whitespace-nowrap">{ms} ms</dd>
+        </div>
+      ))}
+    </dl>
+  )
+}
+
+// Every row reads the same way: the number, what it means, then the evidence.
 export default function Impact() {
   return (
-    <Section id="impact" title="Impact">
-      <div className="grid gap-4 md:grid-cols-2 lg:grid-cols-12">
-        <Reveal className="flex flex-col justify-between rounded-2xl bg-accent p-5 text-on-accent sm:p-6 lg:col-span-5">
-          <div>
-            <p className="text-8xl leading-[0.85] font-extrabold tracking-[-0.06em] lg:text-9xl lg:leading-[0.85]">
-              <CountUp value={4.4} decimals={1} suffix="×" />
-            </p>
-            <p className="mt-4 max-w-sm text-xl font-semibold tracking-tight">
-              faster face detection with fixed-shape ONNX inputs
-            </p>
-          </div>
-          <div className="mt-6 space-y-2.5 font-mono text-xs" aria-hidden="true">
-            <div>
-              <p className="mb-1">Latency before</p>
-              <div className="h-4 rounded-sm bg-on-accent" />
-            </div>
-            <div>
-              <p className="mb-1">Latency after</p>
-              <div className="h-4 rounded-sm bg-on-accent" style={{ width: `${100 / 4.4}%` }} />
-            </div>
-          </div>
-        </Reveal>
-        <Reveal className={`${panel} lg:col-span-4`}>
+    <Section id="impact" title="Impact" raised>
+      <div className="divide-y divide-line border-t border-line">
+        <div className={row}>
+          <p className={`${figure} text-accent`}><CountUp value={4.4} decimals={1} suffix="×" /></p>
+          <p className="max-w-[34ch] text-lg">faster face detection with fixed-shape ONNX inputs</p>
+          <div className={evidence}><Latency /></div>
+        </div>
+        <div className={row}>
           <p className={figure}>Zero</p>
-          <p className="mt-2 mb-3">
-            false positives is the design goal, so any of the 3 models can veto a match. Click one to try it.
+          <p className="max-w-[34ch] text-lg">false positives is the design goal, so any of the 3 models can veto a match</p>
+          <div className={evidence}><VetoDemo /></div>
+        </div>
+        <div className={row}>
+          <p className={figure}><CountUp value={727} /></p>
+          <p className="max-w-[34ch] text-lg">villages on a malnutrition heatmap, shipped. One dot each.</p>
+          <div className={evidence}><VillageDots /></div>
+        </div>
+        <div className="grid gap-x-10 gap-y-4 pt-6 lg:grid-cols-2 lg:pt-[clamp(0.9rem,2.4svh,1.75rem)]">
+          <p className="flex flex-wrap items-baseline gap-x-4">
+            <span className="text-3xl font-extrabold tracking-[-0.04em]">1+ year</span>
+            <span className="text-muted">shipping production AI</span>
           </p>
-          <VetoDemo />
-        </Reveal>
-        <Reveal className="grid content-between gap-6 py-2 sm:grid-cols-2 md:col-span-2 lg:col-span-3 lg:grid-cols-1 lg:pl-4">
-          <div>
-            <p className={figure}>1+ year</p>
-            <p className="mt-2 text-lg text-muted">shipping production AI</p>
-          </div>
-          <div>
-            <p className={figure}><CountUp value={4} /> fields</p>
-            <p className="mt-2 text-lg text-muted">
-              with production platforms: law enforcement, health, public resources and cyber-crime
-            </p>
-          </div>
-        </Reveal>
-        <Reveal className={`${panel} grid items-center gap-4 lg:py-3 md:col-span-2 lg:col-span-12 lg:grid-cols-[22rem_1fr] lg:gap-8`}>
-          <div>
-            <p className="flex items-center gap-4 text-lg leading-snug">
-              <span className={figure}><CountUp value={727} /></span>
-              <span>villages on a malnutrition heatmap, shipped. One dot each.</span>
-            </p>
-          </div>
-          <VillageDots />
-        </Reveal>
+          <p className="flex flex-wrap items-baseline gap-x-4 lg:flex-nowrap">
+            <span className="text-3xl font-extrabold tracking-[-0.04em] whitespace-nowrap">4 fields</span>
+            <span className="text-muted">law enforcement, health, public resources and cyber-crime</span>
+          </p>
+        </div>
       </div>
     </Section>
   )

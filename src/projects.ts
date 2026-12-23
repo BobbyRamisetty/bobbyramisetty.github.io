@@ -9,7 +9,8 @@ export type Project = {
   summary: string
   problem: string
   flow: string[]
-  results: { value: string; label: string }[]
+  // `short` is the label on the featured cards.
+  results: { value: string; label: string; short?: string }[]
   challenges: { problem: string; solution: string }[]
   also: string[]
   tags: string[]
@@ -20,15 +21,15 @@ export const projects: Project[] = [
     id: 'investigation',
     title: 'AI-Driven Investigation & Intelligence Platform',
     short: 'Investigation platform',
-    role: 'This is my main work. I designed and built the statement parser, and co-built the telecom, chat and security features.',
+    role: 'My main work at Pinaca Technologies, Aug 2025 to present. I designed and built the statement parser, and co-built the telecom, chat and security features.',
     summary:
-      'An on-premises, air-gapped platform where law-enforcement teams turn bank statements, call records and documents into linked, searchable evidence. Pinaca Technologies, Aug 2025 to present.',
+      'An on-premises, air-gapped platform where law-enforcement teams turn bank statements, call records and documents into linked, searchable evidence.',
     problem:
       'Evidence arrives in dozens of formats and used to be worked through by hand in spreadsheets. Nothing can leave the building, so every model has to run on local servers.',
     flow: ['Upload any statement', 'Find columns by layout', 'LLM maps columns once', 'Python converts rows', 'Balance check', 'Money-trail graph'],
     results: [
-      { value: '39,822', label: 'benchmark transactions, all matching the validated results' },
-      { value: '76 of 76', label: 'test statements passed, from about 15 banks' },
+      { value: '39,822', label: 'benchmark transactions, all matching the validated results', short: 'transactions matched' },
+      { value: '76 of 76', label: 'test statements passed, from about 15 banks', short: 'statements passed' },
     ],
     challenges: [
       {
@@ -74,8 +75,8 @@ export const projects: Project[] = [
       'Overhead cameras give tiny, blurred faces. Logging the wrong person is worse than missing someone, so the system has to know when not to decide.',
     flow: ['CCTV stream', 'YOLOv8x finds people', 'SCRFD finds the face', '3 models compare it', 'All agree, or ask staff', 'Attendance logged'],
     results: [
-      { value: '4.4×', label: 'faster face stage: 237 ms down to 54 ms a frame' },
-      { value: '4 to 12 px', label: 'between the eyes on the faces it works with' },
+      { value: '4.4×', label: 'faster face stage: 237 ms down to 54 ms a frame', short: 'faster face detection' },
+      { value: '4 to 12 px', label: 'between the eyes on the faces it works with', short: 'between the eyes' },
       { value: '3 of 3', label: 'models must agree before a name is logged' },
     ],
     challenges: [
@@ -135,7 +136,7 @@ export const projects: Project[] = [
         solution: 'Answers stream into the chat as they are written.',
       },
     ],
-    also: ['Flowcharts inside answers and English to Marathi translation.', 'Role-based access and saved chat history.'],
+    also: ['Flowcharts inside answers and regional-language translation.', 'Role-based access and saved chat history.'],
     tags: ['RAG', 'Ollama', 'Qdrant', 'FastAPI', 'Flask', 'React'],
   },
   {

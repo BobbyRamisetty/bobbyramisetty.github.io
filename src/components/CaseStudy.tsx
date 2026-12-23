@@ -35,7 +35,8 @@ export default function CaseStudy({ project, onOpen, onClose }: Props) {
 
   return (
     <Dialog label={project.title} onClose={onClose} className="m-auto max-h-[92svh] max-w-5xl overflow-y-auto">
-      <div className="sticky top-0 z-10 flex justify-end border-b border-line bg-raised px-5 py-2 sm:px-8">
+      <div className="sticky top-0 z-10 flex items-center justify-between gap-4 border-b border-line bg-raised px-5 py-2.5 sm:px-8">
+        <p className="truncate font-semibold">{project.short}</p>
         <button className={secondaryButton} onClick={onClose}>Close</button>
       </div>
       <article className="px-5 py-6 sm:px-8 sm:py-8">
@@ -50,11 +51,11 @@ export default function CaseStudy({ project, onOpen, onClose }: Props) {
         <p className="mt-4 max-w-2xl font-semibold">{project.role}</p>
 
         {project.results.length > 0 && (
-          <dl className="mt-6 grid gap-5 rounded-2xl bg-accent p-6 text-on-accent sm:grid-flow-col sm:auto-cols-fr sm:p-6">
+          <dl className="mt-6 grid gap-5 border-y border-line py-6 sm:grid-flow-col sm:auto-cols-fr">
             {project.results.map(({ value, label }) => (
               <div key={label} className="flex flex-col-reverse justify-end">
-                <dt className="mt-2">{label}</dt>
-                <dd className="text-3xl leading-none font-extrabold tracking-[-0.04em] whitespace-nowrap">{value}</dd>
+                <dt className="mt-2 text-muted">{label}</dt>
+                <dd className="text-3xl leading-none font-extrabold tracking-[-0.04em] whitespace-nowrap text-accent">{value}</dd>
               </div>
             ))}
           </dl>
