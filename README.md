@@ -4,7 +4,7 @@ The portfolio of Bobby Ramisetty, a Python Full-Stack & GenAI Engineer who build
 
 **Live site:** https://bobbyramisetty.github.io/
 
-![The hero section in the dark theme, with a graph of LangGraph tools highlighted](docs/screenshot.png)
+![The hero section in the dark theme, with a 3D graph of LangGraph tools highlighted](docs/screenshot.png)
 
 Built with React, Vite, TypeScript, Tailwind CSS and Framer Motion. It has light and dark themes, three accent colours, a command palette (Ctrl+K or ⌘K) and reduced-motion support.
 
