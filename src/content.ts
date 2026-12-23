@@ -11,7 +11,7 @@ export const profile = {
   email: 'bobby820004@gmail.com',
   github: 'https://github.com/BobbyRamisetty',
   linkedin: 'https://www.linkedin.com/in/ramisetty-bobby',
-  resume: '', // TODO: add the PDF to public/ and put its file name here, e.g. 'resume.pdf'
+  resume: 'Bobby-Ramisetty-Resume.pdf', // in public/
   photo: '', // TODO: add an image to public/ and put its file name here, e.g. 'photo.jpg'
   phone: '', // TODO: optional; anything here is public
 }
