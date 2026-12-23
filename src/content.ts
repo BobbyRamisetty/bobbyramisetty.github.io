@@ -32,10 +32,20 @@ export const taglines = [
   { phrase: 'end to end', nodes: ['React', 'FastAPI', 'PostgreSQL', 'Docker', 'RabbitMQ'] },
 ]
 
-export const facts = [
-  { label: 'Now', value: 'Python Full Stack Developer at Pinaca Technologies, since Aug 2025' },
-  { label: 'Building', value: 'Social Media, Dark Web and OSINT intelligence modules' },
-  { label: 'Studied', value: 'B.Tech in Electronics and Communication Engineering, 2020 to 2024' },
+// Oldest first; the last one is highlighted as the present.
+export const timeline = [
+  { when: '2020', what: 'Started a B.Tech in Electronics and Communication Engineering' },
+  { when: '2024', what: 'Graduated' },
+  { when: 'Aug 2025', what: 'Joined Pinaca Technologies as a Python Full Stack Developer' },
+  { when: 'Now', what: 'Building Social Media, Dark Web and OSINT intelligence modules' },
+]
+
+// What "end to end" covers, in the order data moves through a system.
+export const layers = [
+  { name: 'Data pipelines', detail: 'Parsing, OCR, queues' },
+  { name: 'Backend', detail: 'FastAPI, Flask, SQL' },
+  { name: 'AI', detail: 'RAG, agents, vision' },
+  { name: 'React UI', detail: 'Dashboards, maps, chat' },
 ]
 
 // usedIn lists the projects built with each skill.
